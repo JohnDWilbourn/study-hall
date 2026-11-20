@@ -83,46 +83,7 @@ BUTTON_HTML = """<div class="doc-actions">
     <span class="btn-label">Embed</span>
   </button>
 </div>
-<script>
-(function() {
-  function docAction(type) {
-    const section = document.querySelector('section[id]');
-    const title = document.querySelector('.site-header h1') ?
-      document.querySelector('.site-header h1').textContent : document.title;
-    if (type === 'link') {
-      navigator.clipboard.writeText(window.location.href)
-        .then(() => flash('Link copied!'));
-    } else if (type === 'clipboard') {
-      const text = section ? section.innerText : document.body.innerText;
-      navigator.clipboard.writeText(text)
-        .then(() => flash('Text copied!'));
-    } else if (type === 'html') {
-      const html = section ? section.outerHTML : '';
-      navigator.clipboard.writeText(html)
-        .then(() => flash('HTML copied!'));
-    } else if (type === 'embed') {
-      const embed = '<iframe src="' + window.location.href +
-        '" width="100%" height="600" frameborder="0"></iframe>';
-      navigator.clipboard.writeText(embed)
-        .then(() => flash('Embed code copied!'));
-    } else if (type === 'pdf') {
-      window.print();
-    } else if (type === 'image') {
-      flash('Select Print > Save as PDF, then use an image converter.');
-    }
-  }
-  window.docAction = docAction;
-  function flash(msg) {
-    const el = document.createElement('div');
-    el.textContent = msg;
-    el.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;background:#2a2118;color:#f4ecd8;' +
-      'padding:0.6rem 1.2rem;border-radius:4px;font-family:Cinzel,serif;font-size:0.75rem;' +
-      'letter-spacing:0.1em;z-index:9999;border:1px solid #b8973a;';
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 2200);
-  }
-})();
-</script>"""
+<script src="../assets/doc-actions.js"></script>"""
 
 SKIP_FILES = {
     "doctrine-library.html",
